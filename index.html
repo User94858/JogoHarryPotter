@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harry Potter | A Batalha Final</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=MedievalSharp&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ouro: #f4c430;
+            --grifinoria: #ff2a2a;
+            --sonserina: #2eff77;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'MedievalSharp', cursive;
+            background: #050505;
+            color: #fff;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2000") center/cover;
+            filter: brightness(0.4);
+            z-index: -2;
+        }
+
+        .ui {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px 0;
+            background: rgba(0,0,0,0.85);
+            border-bottom: 3px solid var(--ouro);
+            z-index: 10;
+        }
+
+        .placar-box { text-align: center; }
+        .nome-bruxo { font-family: 'Cinzel Decorative'; font-size: 1.2rem; display: block; }
+        .pontos { font-size: 3.5rem; font-weight: 900; display: block; text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+
+        .campo-batalha {
+            position: relative;
+            width: 90%;
+            height: 400px;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .trilha {
+            height: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .personagem-container {
+            position: absolute;
+            left: 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 20;
+        }
+
+        .img-bruxo {
+            height: 180px; /* Aumentei um pouco já que não tem mais o nome embaixo */
+            width: auto;
+            filter: drop-shadow(0 0 15px rgba(0,0,0,0.7));
+            object-fit: contain;
+        }
+
+        #mensagens {
+            position: fixed;
+            bottom: 140px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .alerta {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--ouro);
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            color: #fff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            animation: bounceIn 0.4s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .botao-magico {
+            position: fixed;
+            bottom: 40px;
+            padding: 18px 60px;
+            font-family: 'Cinzel Decorative';
+            font-size: 1.3rem;
+            background: var(--ouro);
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 25px var(--ouro);
+            z-index: 100;
+            transition: 0.3s;
+        }
+
+        .botao-magico:hover { background: #fff; transform: scale(1.05); }
+
+        #tela-vitoria {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg"></div>
+
+    <div class="ui">
+        <div class="placar-box">
+            <span class="nome-bruxo" style="color: var(--grifinoria)">HARRY POTTER</span>
+            <span id="p1-pontos" class="pontos" style="color: var(--grifinoria)">0</span>
+        </div>
+        
+        <div style="text-align: center">
+            <h1 style="font-family: 'Cinzel Decorative'; color: var(--ouro); margin:0; font-size: 2.8rem;">A BATALHA DE HOGWARTS</h1>
+            <p style="letter-spacing: 5px; color: #aaa; margin: 5px 0 0 0;">O CONFRONTO FINAL</p>
+        </div>
+
+        <div class="placar-box">
+            <span class="nome-bruxo" style="color: var(--sonserina)">VOLDEMORT</span>
+            <span id="p2-pontos" class="pontos" style="color: var(--sonserina)">0</span>
+        </div>
+    </div>
+
+    <div class="campo-batalha">
+        <div class="trilha">
+            <div id="harry-mov" class="personagem-container">
+                <img src="harry_2-removebg-preview.png" class="img-bruxo" alt="Harry">
+            </div>
+        </div>
+        <div class="trilha">
+            <div id="voldy-mov" class="personagem-container">
+                <img src="image-removebg-preview.png" class="img-bruxo" alt="Voldemort">
+            </div>
+        </div>
+    </div>
+
+    <div id="mensagens"></div>
+
+    <button class="botao-magico" onclick="proximaRodada()">⚡ LANÇAR FEITIÇO</button>
+
+    <div id="tela-vitoria">
+        <h1 id="titulo-vitoria" style="font-family: 'Cinzel Decorative'; font-size: 5rem; margin: 0;"></h1>
+        <p id="subtitulo-vitoria" style="font-size: 1.8rem; letter-spacing: 8px; margin-bottom: 40px;"></p>
+        <button class="botao-magico" onclick="location.reload()">RECOMEÇAR BATALHA</button>
+    </div>
+
+    <script>
+        let pontosH = 0;
+        let pontosV = 0;
+        const meta = 6;
+
+        function log(texto) {
+            const container = document.getElementById("mensagens");
+            container.innerHTML = `<div class="alerta">${texto}</div>`;
+        }
+
+        function atualizar() {
+            document.getElementById("p1-pontos").innerText = pontosH;
+            document.getElementById("p2-pontos").innerText = pontosV;
+            
+            document.getElementById("harry-mov").style.left = (5 + (pontosH * 14)) + "%";
+            document.getElementById("voldy-mov").style.left = (5 + (pontosV * 14)) + "%";
+        }
+
+        function proximaRodada() {
+            if(pontosH >= meta || pontosV >= meta) return;
+
+            const sorte = Math.random();
+            if (sorte < 0.45) {
+                pontosH++;
+                log("⚡ Harry avançou com Expelliarmus!");
+            } else if (sorte < 0.90) {
+                pontosV++;
+                log("🐍 Voldemort atacou com Avada Kedavra!");
+            } else {
+                log("💥 Choque de feitiços! Empate!");
+            }
+
+            atualizar();
+
+            if (pontosH >= meta || pontosV >= meta) {
+                const overlay = document.getElementById("tela-vitoria");
+                const tit = document.getElementById("titulo-vitoria");
+                const sub = document.getElementById("subtitulo-vitoria");
+                overlay.style.display = "flex";
+                
+                if(pontosH >= meta) {
+                    tit.innerText = "VITÓRIA";
+                    tit.style.color = "var(--grifinoria)";
+                    sub.innerText = "HARRY POTTER SALVOU O MUNDO BRUXO!";
+                } else {
+                    tit.innerText = "DERROTA";
+                    tit.style.color = "var(--sonserina)";
+                    sub.innerText = "AS TREVAS DOMINARAM HOGWARTS...";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
